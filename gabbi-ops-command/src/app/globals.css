@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf8f5;
+  --color-ivory-deep: #f3efe9;
+  --color-line: #e8e3dc;
+  --color-ink: #1c1a29;
+  --color-ink-soft: #57536a;
+  --color-ink-faint: #8a869a;
+  --color-violet: #4c3fab;
+  --color-violet-dark: #3b3088;
+  --color-violet-soft: #eeebfb;
+  --color-cloud: #d3e7ff;
+  --color-cloud-ink: #1f4d86;
+  --color-ok: #1f8a5b;
+  --color-ok-soft: #e3f4ec;
+  --color-warn: #b7791f;
+  --color-warn-soft: #fdf2dc;
+  --color-bad: #c0392b;
+  --color-bad-soft: #fbe6e3;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-ivory);
+}
+
+body {
+  color: var(--color-ink);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.animate-slide-in { animation: slide-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-fade-in { animation: fade-in 160ms ease-out; }
+.animate-pop-in { animation: pop-in 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in, .animate-fade-in, .animate-pop-in { animation: none; }
+}
